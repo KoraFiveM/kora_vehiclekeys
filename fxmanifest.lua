@@ -1,6 +1,5 @@
 fx_version 'cerulean'
 game 'gta5'
-dependency 'kora_lib'
 provide 'qb-vehiclekeys'
 lua54 'yes'
 
