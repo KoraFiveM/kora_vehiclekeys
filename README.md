@@ -107,3 +107,13 @@ After a successful lock or unlock, `Config.lockFeedback` controls the confirmati
 Bikes and bicycles are never given the native locked-door status, because it stops a player lifting a fallen bike. A locked bike stays blocked for players without its key (they see "This bike is locked."); key holders can always pick it up. `Config.allowPickupLockedBikes = true` lets anyone pick up a locked bike. Read live (the bike guard re-checks it every 150 ms, or every second while it is true).
 
 Full documentation: see [docs/](docs/index.md).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`, `kora_core`.
+3. Add `ensure kora_vehiclekeys` to your `server.cfg`.
+
+## Configuration
+
+Settings live in `shared/config.lua`. Debug output is off by default.

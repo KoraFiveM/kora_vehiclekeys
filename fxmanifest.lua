@@ -1,12 +1,11 @@
 fx_version 'cerulean'
 game 'gta5'
-dependency 'kora_lib'
 provide 'qb-vehiclekeys'
 lua54 'yes'
 
 name 'kora_vehiclekeys'
 author 'Kora'
-version '0.2.2'
+version '1.0.0'
 description 'Server-authoritative vehicle keys, locks, and hotwiring for kora_lib/kora_core'
 
 dependencies {
