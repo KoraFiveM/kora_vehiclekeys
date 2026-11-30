@@ -33,7 +33,7 @@ Kora Vehiclekeys decides who may lock, unlock, start and enter a vehicle. The se
    lua54 'yes'
 
    name 'kora_vehiclekeys'
-   author 'qbcore2'
+   author 'Jamie'
    version '0.2.0'
    description 'Server-authoritative vehicle keys, locks, and hotwiring for kora_lib/kora_core'
 
