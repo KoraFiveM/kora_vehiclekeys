@@ -77,4 +77,4 @@ The manifest declares `provide 'qb-vehiclekeys'`, so do not run the stock `qb-ve
 
 ## Tests
 
-`test/run.sh` runs the offline Lua smoke tests in `test/smoke/` (set `LUA` to choose the interpreter). `tests/*.feature` are `kora_qa` Gherkin scenarios, registered with `qa_feature` in the manifest.
+`.workspace/test/run.sh` runs the offline Lua smoke tests in `.workspace/test/smoke/` (set `LUA` to choose the interpreter). `tests/*.feature` are `kora_qa` Gherkin scenarios, registered with `qa_feature` in the manifest.

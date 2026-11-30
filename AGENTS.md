@@ -1,6 +1,6 @@
 # kora_vehiclekeys agent guide
 
-`kora_vehiclekeys` is a Kora FiveM resource for server-authoritative vehicle keys, locks, ignition checks and lockpick/hotwiring, and it `provide`s `qb-vehiclekeys`. Layout: `fxmanifest.lua`, `config.lua` (shared config), `server/main.lua` (access, callbacks, stock events, commands), `client/main.lua` (lock state, ignition monitor, lockpick flow, keybinds, bike guard), `client/compat.lua` and `client/stock.lua` (qb-vehiclekeys client surface), `client/feedback.lua` (lock feedback), `test/smoke/` (offline Lua tests) and `tests/` (kora_qa feature files). It has no database tables, locales or NUI.
+`kora_vehiclekeys` is a Kora FiveM resource for server-authoritative vehicle keys, locks, ignition checks and lockpick/hotwiring, and it `provide`s `qb-vehiclekeys`. Layout: `fxmanifest.lua`, `config.lua` (shared config), `server/main.lua` (access, callbacks, stock events, commands), `client/main.lua` (lock state, ignition monitor, lockpick flow, keybinds, bike guard), `client/compat.lua` and `client/stock.lua` (qb-vehiclekeys client surface), `client/feedback.lua` (lock feedback), `.workspace/test/smoke/` (offline Lua tests) and `tests/` (kora_qa feature files). It has no database tables, locales or NUI.
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
