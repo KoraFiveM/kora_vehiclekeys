@@ -9,11 +9,29 @@
 
 # kora_vehiclekeys
 
-Server-authoritative vehicle locks, ignition checks, physical vehicle keys, and hotwiring. It uses kora_lib keybinds, notifications, secure callbacks/events, and the proof-backed kora_lib lockpick minigame. Item access is checked on the server through kora_core's inventory exports.
+Server-authoritative vehicle locks, ignition checks, physical vehicle keys and hotwiring for the Kora framework. It uses kora_lib keybinds, notifications, secure callbacks/events, and the proof-backed kora_lib lockpick minigame. Item access is checked on the server through kora_core's inventory exports.
 
-## Setup
+## Requirements
 
-Start `kora_vehiclekeys` after `kora_core` and `kora_inventory`. The included server configuration does this already. In normal mode, the resource keeps granted keys only for a player's current session:
+- `kora_lib` and `kora_core` (manifest dependencies).
+- `kora_inventory` (through kora_core's inventory exports) when using physical key items or lockpick items.
+
+## Installation
+
+The normal install path is the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe). Manually, start it after its dependencies:
+
+```cfg
+ensure kora_lib
+ensure kora_core
+ensure kora_inventory
+ensure kora_vehiclekeys
+```
+
+Settings live in `shared/config.lua`.
+
+## Usage and exports
+
+In normal mode, the resource keeps granted keys only for a player's current session:
 
 ```lua
 Kora.bridge.giveKeys(source, plate)
@@ -48,13 +66,15 @@ Config.PhysicalKey = {
 }
 ```
 
-For a vehicle plate `QB 123`, its key needs `info = { plate = 'QB 123' }`. Additional static fields are supported, for example `metadata = { plate = '{plate}', keyType = 'standard' }`. A value of `true` is also shorthand for matching the normalised vehicle plate. The server always rechecks the actual inventory item; clients cannot select arbitrary metadata.
+For a vehicle plate `ABC 123`, its key needs `info = { plate = 'ABC 123' }`. Additional static fields are supported, for example `metadata = { plate = '{plate}', keyType = 'standard' }`. A value of `true` is also shorthand for matching the normalised vehicle plate. The server always rechecks the actual inventory item; clients cannot select arbitrary metadata.
 
 Keep `Config.AllowTemporaryKeys = true` if vehicle sources use the exports above. Set it to `false` for an item-only setup. Hotwiring can separately grant an in-memory key through `Config.Hotwire.grantTemporaryKey`.
 
-Legacy `qb-vehiclekeys:HasKeys(source, plate)` on the server reads the existing physical/temporary key policy. The client `HasKeys(plate)` performs a rate-limited, read-only server callback for the requesting player and may yield; a timeout returns false. This alias does not grant keys, bypass metadata validation, or include job-vehicle access that is unrelated to physical keys. 
+## Compatibility
 
-### Wider qb-vehiclekeys alias
+The resource `provide`s `qb-vehiclekeys`, so scripts written for it keep working. Legacy `qb-vehiclekeys:HasKeys(source, plate)` on the server reads the existing physical/temporary key policy. The client `HasKeys(plate)` performs a rate-limited, read-only server callback for the requesting player and may yield; a timeout returns false. This alias does not grant keys, bypass metadata validation, or include job-vehicle access that is unrelated to physical keys. 
+
+### Wider qb-vehiclekeys surface
 
 `provide 'qb-vehiclekeys'` also covers (server authority is kept; clients never choose who gets keys):
 
@@ -108,12 +128,6 @@ Bikes and bicycles are never given the native locked-door status, because it sto
 
 Full documentation: see [docs/](docs/index.md).
 
-## Install
+## Licence
 
-1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
-2. Make sure its dependencies start first: `kora_lib`, `kora_core`.
-3. Add `ensure kora_vehiclekeys` to your `server.cfg`.
-
-## Configuration
-
-Settings live in `shared/config.lua`. Debug output is off by default.
+GPL-3.0, see [LICENSE](LICENSE).
