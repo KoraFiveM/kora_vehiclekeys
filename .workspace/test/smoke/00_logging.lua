@@ -1,8 +1,8 @@
--- Run from anywhere: lua test/smoke/00_logging.lua
+-- Run from anywhere: lua .workspace/test/smoke/00_logging.lua
 -- A BikeGuard.check failure must reach Kora.logging.error (event + error in fields), never print.
--- Named 00_ so it runs first under test/run.sh.
+-- Named 00_ so it runs first under .workspace/test/run.sh.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local repoRoot = scriptDir .. '../../'
+local repoRoot = scriptDir .. '../../../'
 local calls = {}
 local env = setmetatable({}, { __index = _G })
 env._G = env

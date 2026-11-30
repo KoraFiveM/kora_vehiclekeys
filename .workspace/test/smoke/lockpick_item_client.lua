@@ -2,7 +2,7 @@
 -- instead of erroring, and near a locked vehicle starts the lockpick flow.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
 local testDir = scriptDir .. '../'
-local resourceDir = testDir .. '../'
+local resourceDir = testDir .. '../../'
 package.path = testDir .. '?.lua;' .. package.path
 local harness = require('harness')
 

@@ -1,5 +1,5 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)')
-local root = scriptDir .. '../../'
+local root = scriptDir .. '../../../'
 local handlers, sent = {}, {}
 function RegisterNetEvent() end
 function AddEventHandler(name, fn) handlers[name] = fn end
