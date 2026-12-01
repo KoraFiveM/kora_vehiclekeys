@@ -126,7 +126,7 @@ After a successful lock or unlock, `Config.lockFeedback` controls the confirmati
 
 Bikes and bicycles are never given the native locked-door status, because it stops a player lifting a fallen bike. A locked bike stays blocked for players without its key (they see "This bike is locked."); key holders can always pick it up. `Config.allowPickupLockedBikes = true` lets anyone pick up a locked bike. Read live (the bike guard re-checks it every 150 ms, or every second while it is true).
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [.workspace/docs/](.workspace/docs/index.md).
 
 ## Licence
 
