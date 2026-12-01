@@ -9,7 +9,7 @@
       "client/stock.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
+      "server/kora_versioncheck.lua",
       "server/main.lua"
     ],
     "shared": [
@@ -52,7 +52,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],
