@@ -50,8 +50,6 @@ Kora Vehiclekeys decides who may lock, unlock, start and enter a vehicle. The se
    client_scripts { 'client/feedback.lua', 'client/main.lua', 'client/compat.lua', 'client/stock.lua' }
    server_script 'server/main.lua'
 
-   -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-   qa_feature '.workspace/qa/*.feature'
    ```
 
 ## Dependency details
@@ -77,4 +75,4 @@ The manifest declares `provide 'qb-vehiclekeys'`, so do not run the stock `qb-ve
 
 ## Tests
 
-`.workspace/test/run.sh` runs the offline Lua smoke tests in `.workspace/test/smoke/` (set `LUA` to choose the interpreter). `.workspace/qa/*.feature` are `kora_qa` Gherkin scenarios, registered with `qa_feature` in the manifest.
+`.workspace/test/run.sh` runs the offline Lua smoke tests in `.workspace/test/smoke/` (set `LUA` to choose the interpreter).
