@@ -1,8 +1,12 @@
 local GIVE_DISTANCE = 1.5
 
 local function modelHash(model)
-    if type(model) == 'string' and model ~= '' then return joaat(model) end
-    if type(model) == 'number' then return model end
+    if type(model) == 'string' and model ~= '' then
+        return joaat(model)
+    end
+    if type(model) == 'number' then
+        return model
+    end
 end
 
 Kora.compat.provideExport('qb-vehiclekeys', 'addNoLockVehicles', function(model)
@@ -19,8 +23,12 @@ Kora.compat.provideExport('qb-vehiclekeys', 'removeNoLockVehicles', function(mod
     end
 end)
 
-RegisterCommand('togglelocks', function() VehicleKeys.toggleLocks() end, false)
-RegisterCommand('engine', function() VehicleKeys.toggleEngine() end, false)
+RegisterCommand('togglelocks', function()
+    VehicleKeys.toggleLocks()
+end, false)
+RegisterCommand('engine', function()
+    VehicleKeys.toggleEngine()
+end, false)
 
 local function plateOf(vehicle)
     return (GetVehicleNumberPlateText(vehicle) or ''):gsub('^%s+', ''):gsub('%s+$', ''):upper()
@@ -54,7 +62,9 @@ end
 RegisterNetEvent('qb-vehiclekeys:client:GiveKeys')
 AddEventHandler('qb-vehiclekeys:client:GiveKeys', function(id)
     local vehicle = VehicleKeys.currentOrClosestVehicle(Config.InteractionDistance)
-    if not vehicle then return end
+    if not vehicle then
+        return
+    end
     local plate = plateOf(vehicle)
     if plate == '' or Kora.callback.trigger('kora_vehiclekeys:server:legacyHasKeys', plate) ~= true then
         return VehicleKeys.notify(Kora.lang('vehicle_key_required'), 'error')
@@ -69,6 +79,8 @@ AddEventHandler('qb-vehiclekeys:client:GiveKeys', function(id)
         local closest = closestPlayerId()
         receivers = closest and { closest } or {}
     end
-    if #receivers == 0 then return VehicleKeys.notify(Kora.lang('no_nearby_players'), 'error') end
+    if #receivers == 0 then
+        return VehicleKeys.notify(Kora.lang('no_nearby_players'), 'error')
+    end
     TriggerServerEvent('qb-vehiclekeys:server:GiveVehicleKeys', receivers, plate)
 end)
