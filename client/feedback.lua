@@ -41,7 +41,9 @@ end
 
 local function playFobAnimation()
     local ped = PlayerPedId()
-    if IsPedInAnyVehicle(ped, false) or IsEntityDead(ped) then return end
+    if IsPedInAnyVehicle(ped, false) or IsEntityDead(ped) then
+        return
+    end
     CreateThread(function()
         pcall(Kora.stream.loadAnimDict, FOB_DICT, function()
             TaskPlayAnim(ped, FOB_DICT, FOB_CLIP, 8.0, -8.0, 1000, 48, 0.0, false, false, false)
@@ -81,7 +83,9 @@ function LockFeedback.localToggle(vehicle, locked)
 end
 
 function LockFeedback.remote(vehicle, locked, source)
-    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then return end
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then
+        return
+    end
     local cfg = options()
     local distance = #(GetEntityCoords(PlayerPedId()) - GetEntityCoords(vehicle))
     if cfg.lights == true and distance <= LIGHT_RANGE then

@@ -51,7 +51,6 @@ Config.TrustedSetOwner = {
 
 -- Jobs listed here can use the configured vehicle models without holding a
 -- plate key. Model names are the vehicle spawn names, not display labels.
---
 -- Config.JobVehicles = {
 --     police = { 'police', 'police2', 'police3' },
 --     ambulance = { 'ambulance' },
@@ -61,7 +60,6 @@ Config.JobVehicles = {}
 -- Turn this on to require an inventory item whose metadata matches the target
 -- vehicle. Metadata values may be literal values, or '{plate}' to use the
 -- vehicle's normalised plate. `true` is a shorthand for '{plate}'.
---
 -- Example item metadata: { plate = 'QB 123', owner = 'citizen-id-here' }
 Config.PhysicalKey = {
     enabled = false,
@@ -147,13 +145,13 @@ Config.Text = {
 -- Feedback after a successful lock/unlock (failed attempts never give feedback).
 -- Every key is read each time a vehicle is toggled, so changes apply live.
 Config.lockFeedback = {
-    sound = true,        -- key-fob chirp for the player who toggled the lock
+    sound = true, -- key-fob chirp for the player who toggled the lock
     soundNearby = false, -- also play the chirp for players within soundRange
-    soundRange = 10.0,   -- metres, used by soundNearby
-    lights = true,       -- flash indicators and headlights; everyone nearby sees it
-    animation = true,    -- key-fob animation when on foot (skipped inside the vehicle)
-    notify = true,       -- top-right kora_lib notification
-    textUI = false,      -- short bottom-centre "Locked"/"Unlocked" status
+    soundRange = 10.0, -- metres, used by soundNearby
+    lights = true, -- flash indicators and headlights; everyone nearby sees it
+    animation = true, -- key-fob animation when on foot (skipped inside the vehicle)
+    notify = true, -- top-right kora_lib notification
+    textUI = false, -- short bottom-centre "Locked"/"Unlocked" status
 }
 
 Config.RateLimits = {

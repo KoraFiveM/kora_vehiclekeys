@@ -1,5 +1,7 @@
 Kora.compat.provideExport('qb-vehiclekeys', 'HasKeys', function(plate)
-    if type(plate) ~= 'string' or plate == '' or #plate > 32 then return false end
+    if type(plate) ~= 'string' or plate == '' or #plate > 32 then
+        return false
+    end
     return Kora.callback.trigger('kora_vehiclekeys:server:legacyHasKeys', plate) == true
 end)
 
@@ -16,13 +18,17 @@ local function findVehicleByPlate(plate)
     local wanted = plate:gsub('^%s+', ''):gsub('%s+$', ''):upper()
     local ped = PlayerPedId()
     local current = GetVehiclePedIsIn(ped, false)
-    if current ~= 0 and plateOf(current) == wanted then return current end
+    if current ~= 0 and plateOf(current) == wanted then
+        return current
+    end
     local coords = GetEntityCoords(ped)
     local best, bestDistance = nil, 15.0
     for _, vehicle in ipairs(GetGamePool('CVehicle')) do
         if plateOf(vehicle) == wanted then
             local distance = #(GetEntityCoords(vehicle) - coords)
-            if distance < bestDistance then best, bestDistance = vehicle, distance end
+            if distance < bestDistance then
+                best, bestDistance = vehicle, distance
+            end
         end
     end
     return best
@@ -35,7 +41,9 @@ local RETRY_INTERVAL, RETRY_ATTEMPTS = 400, 8
 local pending = {}
 
 local function requestGrant(plate)
-    if type(plate) ~= 'string' or plate == '' or #plate > 32 or pending[plate] then return end
+    if type(plate) ~= 'string' or plate == '' or #plate > 32 or pending[plate] then
+        return
+    end
     pending[plate] = true
     CreateThread(function()
         for _ = 1, RETRY_ATTEMPTS do
@@ -44,7 +52,9 @@ local function requestGrant(plate)
                 TriggerServerEvent('qb-vehiclekeys:server:AcquireVehicleKeys', NetworkGetNetworkIdFromEntity(vehicle))
             end
             Wait(RETRY_INTERVAL)
-            if Kora.callback.trigger('kora_vehiclekeys:server:legacyHasKeys', plate) == true then break end
+            if Kora.callback.trigger('kora_vehiclekeys:server:legacyHasKeys', plate) == true then
+                break
+            end
         end
         pending[plate] = nil
     end)
